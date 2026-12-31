@@ -18,6 +18,159 @@
   }
 
   const TEX = {
+    asphalt: makeTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#333a45'; ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 1400; i++) {
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.12)';
+        ctx.fillRect(Math.random() * w, Math.random() * h, 3, 3);
+      }
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.72)';
+      ctx.fillRect(w * 0.47, 14, 6, 86);
+      ctx.fillRect(w * 0.47, 142, 6, 86);
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(8, 0, 4, h);
+      ctx.fillRect(w - 12, 0, 4, h);
+    }, 6, 10),
+    steelFloor: makeTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#2b3440'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 2;
+      ctx.strokeRect(2, 2, w - 4, h - 4);
+      ctx.strokeRect(w / 2, 0, 1, h); ctx.strokeRect(0, h / 2, w, 1);
+      ctx.fillStyle = 'rgba(255,255,255,0.09)';
+      for (let y = 16; y < h; y += 32) {
+        for (let x = 16; x < w; x += 32) {
+          ctx.fillRect(x - 4, y - 1, 8, 2);
+          ctx.fillRect(x - 1, y - 4, 2, 8);
+        }
+      }
+    }, 8, 8),
+    wallPanel: makeTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#536070'; ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 650; i++) {
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.07)';
+        ctx.fillRect(Math.random() * w, Math.random() * h, 4, 4);
+      }
+      ctx.strokeStyle = 'rgba(15,23,42,0.45)'; ctx.lineWidth = 3;
+      ctx.strokeRect(2, 2, w - 4, h - 4);
+      ctx.beginPath(); ctx.moveTo(0, h * 0.5); ctx.lineTo(w, h * 0.5); ctx.stroke();
+      ctx.fillStyle = '#334155'; ctx.fillRect(0, h * 0.78, w, h * 0.22);
+      ctx.fillStyle = '#eab308'; ctx.fillRect(0, h * 0.76, w, 6);
+    }, 4, 1),
+    bunkerConcrete: makeTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#5c646d'; ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 900; i++) {
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.09)';
+        ctx.fillRect(Math.random() * w, Math.random() * h, 3, 3);
+      }
+      ctx.strokeStyle = 'rgba(15,23,42,0.38)'; ctx.lineWidth = 3;
+      for (let y = 0; y < h; y += 64) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(15,23,42,0.45)';
+      for (let y = 32; y < h; y += 64) {
+        for (let x = 32; x < w; x += 64) {
+          ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }, 3, 2),
+    brickWindow: makeTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#7c2d12'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(214,211,209,0.55)'; ctx.lineWidth = 2;
+      for (let y = 0; y < h; y += 24) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        const off = (y / 24) % 2 === 0 ? 0 : 24;
+        for (let x = off; x < w; x += 48) {
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 24); ctx.stroke();
+        }
+      }
+      const drawWin = (wx, wy, lit) => {
+        ctx.fillStyle = '#334155'; ctx.fillRect(wx - 4, wy - 4, 56, 68);
+        ctx.fillStyle = lit ? '#fde68a' : '#1e293b'; ctx.fillRect(wx, wy, 48, 58);
+        ctx.fillStyle = lit ? 'rgba(255,255,255,0.45)' : 'rgba(148,163,184,0.18)';
+        ctx.fillRect(wx + 4, wy + 4, 18, 22);
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(wx + 22, wy, 4, 58); ctx.fillRect(wx, wy + 27, 48, 4);
+        ctx.fillStyle = '#94a3b8'; ctx.fillRect(wx - 6, wy + 58, 60, 7);
+      };
+      drawWin(34, 34, true);
+      drawWin(162, 34, false);
+      drawWin(34, 148, false);
+      drawWin(162, 148, true);
+    }, 2, 1),
+    containerGreen: makeTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#3f5336'; ctx.fillRect(0, 0, w, h);
+      for (let x = 0; x < w; x += 16) {
+        ctx.fillStyle = 'rgba(0,0,0,0.24)'; ctx.fillRect(x, 0, 5, h);
+        ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(x + 5, 0, 3, h);
+      }
+      ctx.fillStyle = 'rgba(254,240,138,0.82)'; ctx.font = 'bold 24px sans-serif';
+      ctx.fillText('SUPPLY-B', 18, 62);
+      ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, h - 18, w, 18);
+    }, 1, 1),
+    sandbag: makeTex(128, 128, (ctx, w, h) => {
+      ctx.fillStyle = '#9c845d'; ctx.fillRect(0, 0, w, h);
+      for (let y = 0; y < h; y += 32) {
+        const off = (y / 32) % 2 === 0 ? 0 : 32;
+        for (let x = -32 + off; x < w + 32; x += 64) {
+          ctx.fillStyle = '#b1976d'; ctx.fillRect(x + 3, y + 3, 58, 26);
+          ctx.strokeStyle = '#5c4b32'; ctx.lineWidth = 3; ctx.strokeRect(x + 2, y + 2, 60, 28);
+        }
+      }
+      for (let i = 0; i < 300; i++) {
+        ctx.fillStyle = 'rgba(60,45,25,0.12)';
+        ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+      }
+    }, 2, 1),
+    ventDuct: makeTex(128, 128, (ctx, w, h) => {
+      ctx.fillStyle = '#475569'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 6; ctx.strokeRect(3, 3, w - 6, h - 6);
+      for (let y = 16; y < h - 12; y += 14) {
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(12, y, w - 24, 7);
+        ctx.fillStyle = '#64748b'; ctx.fillRect(12, y + 7, w - 24, 3);
+      }
+    }, 1, 1),
+    barrelRed: makeTex(128, 128, (ctx, w, h) => {
+      ctx.fillStyle = '#991b1b'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#e5e7eb'; ctx.fillRect(0, 46, w, 28);
+      ctx.fillStyle = '#7f1d1d'; ctx.fillRect(0, 36, w, 6); ctx.fillRect(0, 82, w, 6);
+      ctx.fillStyle = '#111827'; ctx.font = 'bold 14px monospace';
+      ctx.fillText('FLAMMABLE', 16, 65);
+    }, 1, 1),
+    barrelBlue: makeTex(128, 128, (ctx, w, h) => {
+      ctx.fillStyle = '#1d4ed8'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#facc15'; ctx.fillRect(0, 48, w, 22);
+      ctx.fillStyle = '#1e3a8a'; ctx.fillRect(0, 36, w, 6); ctx.fillRect(0, 82, w, 6);
+    }, 1, 1),
+    teamRedSign: makeTex(256, 64, (ctx, w, h) => {
+      ctx.fillStyle = '#111827'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#dc2626'; ctx.fillRect(0, 0, w, 8); ctx.fillRect(0, h - 8, w, 8);
+      ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('RED BASE ▸', 42, 43);
+    }, 1, 1),
+    teamBlueSign: makeTex(256, 64, (ctx, w, h) => {
+      ctx.fillStyle = '#111827'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#2563eb'; ctx.fillRect(0, 0, w, 8); ctx.fillRect(0, h - 8, w, 8);
+      ctx.fillStyle = '#93c5fd'; ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('BLUE BASE ▸', 34, 43);
+    }, 1, 1),
+    wantedPoster: makeTex(128, 128, (ctx, w, h) => {
+      ctx.fillStyle = '#e7dec8'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#78350f'; ctx.lineWidth = 5; ctx.strokeRect(4, 4, w - 8, h - 8);
+      ctx.fillStyle = '#991b1b'; ctx.font = 'bold 20px sans-serif'; ctx.fillText('WANTED', 20, 30);
+      ctx.fillStyle = '#1f2937'; ctx.fillRect(32, 38, 64, 54);
+      ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(64, 58, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(46, 74, 36, 16);
+      ctx.fillStyle = '#451a03'; ctx.font = 'bold 12px monospace'; ctx.fillText('SECTOR-02', 28, 112);
+    }, 1, 1),
+    cageMesh: makeTex(128, 128, (ctx, w, h) => {
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(148,163,184,0.65)'; ctx.lineWidth = 3;
+      for (let i = -h; i < w + h; i += 22) {
+        ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + h, h); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i - h, h); ctx.stroke();
+      }
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 8; ctx.strokeRect(2, 2, w - 4, h - 4);
+    }, 4, 2),
     concrete: makeTex(256, 256, (ctx, w, h) => {
       ctx.fillStyle = '#64748b'; ctx.fillRect(0, 0, w, h);
       for (let i = 0; i < 900; i++) {

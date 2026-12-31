@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#070b12">
 <title>SPECIAL SOLDIER 3D - 모던 택티컬 3D FPS</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=3">
 </head>
 <body>
 
@@ -133,7 +133,7 @@
     <div class="lobby-header">
       <div>
         <div class="game-title">SPECIAL SOLDIER 3D</div>
-        <div class="game-subtitle">Three.js 3D Tactical FPS · 대형 4종 맵 · 무기 6종 · 정밀 시선 차폐 · 고수 AI</div>
+        <div class="game-subtitle">Three.js 3D Tactical FPS · 스페셜솔져 인기 6종 맵 · 무기 6종 · 정밀 시선 차폐 · 고수 AI</div>
       </div>
       <div class="header-actions">
         <button class="btn btn-blue" id="btn-lobby-hud" style="padding:7px 10px;">🎮 버튼 편집</button>
@@ -147,23 +147,31 @@
       <button class="btn" id="btn-rand-nick">🎲 랜덤</button>
     </div>
 
-    <div class="sec-label"><span>전장 맵 선택 (4종 대형 맵)</span></div>
-    <div class="map-grid" id="map-grid">
+    <div class="sec-label"><span>전장 맵 선택 (스페셜솔져 인기 6종 맵)</span></div>
+    <div class="map-grid" id="map-grid" style="grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));">
       <div class="pick-card selected" data-map="warehouse">
-        <div class="pick-top"><div class="pick-title">📦 웨어하우스</div><span class="pick-tag">72×96m</span></div>
-        <div class="pick-sub">보급창고 컨테이너 · 좌측 캣워크 · 대칭 베이스</div>
+        <div class="pick-top"><div class="pick-title">📦 SA 웨어하우스</div><span class="pick-tag">인기</span></div>
+        <div class="pick-sub">진영 게이트·환풍구 · 컨테이너 · 캣워크</div>
+      </div>
+      <div class="pick-card" data-map="stairway">
+        <div class="pick-top"><div class="pick-title">🌉 스테어웨이</div><span class="pick-tag">대표맵</span></div>
+        <div class="pick-sub">중앙 고가 다리 · 양측 대칭 경사로 교전</div>
+      </div>
+      <div class="pick-card" data-map="bunker">
+        <div class="pick-top"><div class="pick-title">🏰 벙커</div><span class="pick-tag">클랜전</span></div>
+        <div class="pick-sub">레드 고지대 요새 vs 블루 지하 벙커 · 중앙점령</div>
       </div>
       <div class="pick-card" data-map="alley">
-        <div class="pick-top"><div class="pick-title">🏙️ 도심 골목</div><span class="pick-tag">76×100m</span></div>
-        <div class="pick-sub">벽돌 시가전 · 중앙 창문 건물 · 우회 골목</div>
+        <div class="pick-top"><div class="pick-title">🏙️ 백스트리트 골목</div><span class="pick-tag">시가전</span></div>
+        <div class="pick-sub">창문 벽돌 건물 · 가로등·전선 · 지명수배 포스터</div>
       </div>
       <div class="pick-card" data-map="sniper">
-        <div class="pick-top"><div class="pick-title">🎯 스나이퍼 아레나</div><span class="pick-tag special">저격전용</span></div>
-        <div class="pick-sub">66×124m · 2층 저격 요새 · AWM 자동 고정</div>
+        <div class="pick-top"><div class="pick-title">🎯 크로스 카운터</div><span class="pick-tag special">저격전용</span></div>
+        <div class="pick-sub">2층 저격 요새·모래주머니 · AWM 자동 고정</div>
       </div>
       <div class="pick-card" data-map="knife">
-        <div class="pick-top"><div class="pick-title">🔪 칼전 아레나</div><span class="pick-tag special">근접전용</span></div>
-        <div class="pick-sub">60×60m · 중앙 링 · M9 총검 고정 · +25HP 드롭</div>
+        <div class="pick-top"><div class="pick-title">🔪 매드케이지 칼전</div><span class="pick-tag special">근접전용</span></div>
+        <div class="pick-sub">철망 케이지 · 중앙 링 · M9 총검 고정 · +25HP</div>
       </div>
     </div>
 
@@ -291,9 +299,9 @@
 
 <div id="toast"></div>
 
-<script src="./textures.js"></script>
-<script src="./weapons.js"></script>
-<script src="./maps.js"></script>
-<script src="./main.js"></script>
+<script src="./textures.js?v=3"></script>
+<script src="./weapons.js?v=3"></script>
+<script src="./maps.js?v=3"></script>
+<script src="./main.js?v=3"></script>
 </body>
 </html>
