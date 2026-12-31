@@ -383,8 +383,8 @@
     // Blued Steel Lower Frame & Dust Cover
     const pFrame = new THREE.Mesh(new THREE.BoxGeometry(0.029, 0.023, 0.186), MAT.bluedSteel);
     pFrame.position.set(0, -0.002, -0.006); pis.add(pFrame);
-    const dustCover = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.014, 0.082), MAT.bluedSteel);
-    dustCover.position.set(0, -0.005, -0.062); pis.add(dustCover);
+    const pDustCover = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.014, 0.082), MAT.bluedSteel);
+  pDustCover.position.set(0, -0.005, -0.062); pis.add(pDustCover);
     // Beavertail grip safety & thumb safety
     const beavertail = new THREE.Mesh(new THREE.BoxGeometry(0.021, 0.013, 0.034), MAT.bluedSteel);
     beavertail.position.set(0, 0.002, 0.096); beavertail.rotation.x = -0.18; pis.add(beavertail);
